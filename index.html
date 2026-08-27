@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Danh bạ lãnh đạo MTTQ cơ sở" />
+  <title>Danh bạ lãnh đạo MTTQ cơ sở</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#c8102e;
+      --primary-dark:#9f0d25;
+      --gold:#ffd21f;
+      --gold-deep:#e2a900;
+      --gold-soft:#fff8d6;
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --success:#15803d;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    .topbar{
+      position:relative;
+      overflow:hidden;
+      color:var(--primary-dark);
+      padding:24px 16px;
+      box-shadow:0 2px 10px rgba(0,0,0,.10);
+      background:
+        radial-gradient(circle at 68% 50%,
+          transparent 0 88px,
+          rgba(180,120,0,.13) 89px 91px,
+          transparent 92px 118px,
+          rgba(180,120,0,.12) 119px 122px,
+          transparent 123px 152px,
+          rgba(180,120,0,.10) 153px 156px,
+          transparent 157px 190px),
+        radial-gradient(circle at 68% 50%, rgba(255,255,255,.22) 0 66px, transparent 67px),
+        linear-gradient(90deg,#ffd21f 0%,#ffe56d 48%,#ffd21f 100%);
+    }
+    .topbar::before{
+      content:"";
+      position:absolute;
+      inset:-80px -20px -80px 35%;
+      opacity:.18;
+      pointer-events:none;
+      background:
+        conic-gradient(from 22.5deg at 50% 50%,
+          transparent 0 7deg,
+          rgba(145,87,0,.85) 7deg 9deg,
+          transparent 9deg 22deg,
+          rgba(145,87,0,.65) 22deg 24deg,
+          transparent 24deg 45deg);
+      border-radius:50%;
+      transform:scale(1.3);
+    }
+    .topbar::after{
+      content:"✦   ✦   ✦   ✦   ✦   ✦   ✦   ✦";
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:4px;
+      text-align:center;
+      color:rgba(145,87,0,.28);
+      font-size:18px;
+      letter-spacing:22px;
+      white-space:nowrap;
+      pointer-events:none;
+    }
+    .header-inner{
+      max-width:1200px;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      gap:18px;
+      position:relative;
+      z-index:1;
+    }
+    .logo{
+      width:82px;
+      height:82px;
+      border-radius:50%;
+      background:rgba(255,255,255,.92);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+      color:var(--primary);
+      border:4px solid rgba(200,16,46,.20);
+      box-shadow:0 5px 16px rgba(109,64,0,.15);
+      flex-shrink:0;
+      overflow:hidden;
+    }
+    .logo img{width:100%;height:100%;object-fit:contain}
+    .title h1{
+      margin:0 0 7px;
+      font-size:30px;
+      line-height:1.15;
+      color:var(--primary);
+      text-shadow:0 1px 0 rgba(255,255,255,.55);
+      font-weight:800;
+      letter-spacing:-0.3px;
+    }
+    .title p{
+      margin:0;
+      color:#9f0d25;
+      font-size:14px;
+      font-weight:600;
+      letter-spacing:-0.1px;
+    }
+    .container{max-width:1200px;margin:auto;padding:22px 16px 40px}
+    .toolbar{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px;
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr;
+      gap:12px;
+      box-shadow:0 4px 18px rgba(0,0,0,.04);
+      position:sticky;
+      top:0;
+      z-index:5;
+    }
+    input,select{
+      width:100%;
+      border:1px solid #d1d5db;
+      border-radius:10px;
+      padding:12px 13px;
+      font-size:14px;
+      font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;
+      outline:none;
+      background:#fff;
+    }
+    input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(200,16,46,.08)}
+    .status{
+      margin:16px 2px 8px;
+      color:var(--muted);
+      font-size:13.5px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:12px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 4px 16px rgba(0,0,0,.04);
+      transition:.2s ease;
+    }
+    .card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.08)}
+    .card-top{
+      padding:18px;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      border-bottom:1px solid var(--border);
+    }
+    .avatar{
+      width:84px;
+      height:104px;
+      border-radius:12px;
+      object-fit:cover;
+      background:#f1f5f9;
+      border:1px solid var(--border);
+      flex-shrink:0;
+    }
+    .person h3{
+      margin:0 0 7px;
+      font-size:18px;
+      color:var(--primary-dark);
+      font-weight:800;
+      letter-spacing:-0.2px;
+      text-transform:uppercase;
+    }
+    .role{
+      display:inline-block;
+      background:#fff3a8;
+      color:var(--primary);
+      padding:5px 8px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:700;
+      margin-bottom:6px;
+    }
+    .unit{
+      margin:0;
+      color:#374151;
+      font-size:14px;
+      line-height:1.55;
+      font-weight:500;
+    }
+    .card-body{padding:14px 18px 18px}
+    .info{
+      display:grid;
+      grid-template-columns:92px 1fr;
+      gap:7px 10px;
+      font-size:13.5px;
+      margin-bottom:14px;
+      line-height:1.5;
+    }
+    .label{color:var(--muted)}
+    .value{overflow-wrap:anywhere}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      border-radius:9px;
+      padding:9px 12px;
+      font-size:13px;
+      font-weight:700;
+      border:1px solid var(--border);
+      color:#374151;
+      background:#fff;
+    }
+    .btn-call{background:linear-gradient(135deg,#d71920,#b80f1d);color:#fff;border-color:#b80f1d;box-shadow:0 4px 10px rgba(200,16,46,.16)}
+    .btn:hover{filter:brightness(.97)}
+    .empty,.error{
+      grid-column:1/-1;
+      text-align:center;
+      background:#fff;
+      border:1px dashed #d1d5db;
+      border-radius:14px;
+      padding:36px 20px;
+      color:var(--muted);
+    }
+    footer{
+      text-align:center;
+      color:#8b1b1b;
+      font-size:13px;
+      font-weight:700;
+      padding:26px 16px 34px;
+      border-top:1px solid #f0d56a;
+      background:linear-gradient(180deg,#fffdf5,#fff8dc);
+    }
+    .loading{
+      display:inline-block;
+      width:14px;height:14px;
+      border:2px solid #ddd;
+      border-top-color:var(--primary);
+      border-radius:50%;
+      animation:spin .7s linear infinite;
+      vertical-align:-2px;
+      margin-right:6px;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:900px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .toolbar{grid-template-columns:1fr 1fr}
+      .toolbar .search{grid-column:1/-1}
+    }
+    @media(max-width:600px){
+      .title h1{font-size:21px}
+      .title p{font-size:13px}
+      .logo{width:62px;height:62px}
+      .topbar{padding:18px 12px}
+      .topbar::before{inset:-70px -80px -70px 20%;opacity:.13}
+      .grid{grid-template-columns:1fr}
+      .toolbar{grid-template-columns:1fr}
+      .toolbar .search{grid-column:auto}
+      .card-top{align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="header-inner">
+    <div class="logo">
+      <!-- Thay URL logo bên dưới bằng logo MTTQ của đơn vị nếu muốn -->
+      MTTQ
+    </div>
+    <div class="title">
+      <h1>DANH BẠ LÃNH ĐẠO MTTQ CƠ SỞ</h1>
+      <p>Tra cứu nhanh thông tin liên hệ cán bộ Mặt trận</p>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="toolbar">
+    <input id="searchInput" class="search" type="search" placeholder="Tìm họ tên, đơn vị, chức vụ, số điện thoại..." />
+    <select id="unitFilter">
+      <option value="">Tất cả đơn vị</option>
+    </select>
+    <select id="roleFilter">
+      <option value="">Tất cả chức vụ</option>
+    </select>
+  </section>
+
+  <div class="status">
+    <div id="countText"><span class="loading"></span>Đang tải danh bạ...</div>
+    <div>Dữ liệu được cập nhật từ Google Sheets</div>
+  </div>
+
+  <section id="directory" class="grid"></section>
+</main>
+
+<footer>
+  HỆ THỐNG DANH BẠ LÃNH ĐẠO MTTQ CƠ SỞ<br><span style="font-weight:500;color:#6b7280">ỦY BAN MTTQ VIỆT NAM TỈNH AN GIANG</span>
+</footer>
+
+<script>
+  // ============================================================
+  // 1) DÁN URL WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO ĐÂY
+  // ============================================================
+  const API_URL = "https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnTye6c1A_9s-jLiyIfZ0QCe7q9X2cxMPkjwIsJr-0DQNMmfsrMlgHmthkU9fKOw9M5jAhz06n-ND1j1grJod78-FccOkCMC517CViyXyNRerFzSc_P0QZ7ldepKQe62HRQT3V5GwmkCv4kR8HcvQyoumdwzX8r_9HT0kHVM6wZBxRS80tN9uGHO4dpyqNBkJ1LyQRG43KlJcoUojUU-xWqiRFeJXouq9blPMkgBJBX4fqy3lmHk3lzL9s7y4sX1RFuEL-1Zq4MnpFMo5PNq6uLlCaxOYA&lib=MxDxUwdKciRa-S5_TIPDXG8FDBIVBVRhq";
+
+  let allData = [];
+
+  const directory = document.getElementById("directory");
+  const searchInput = document.getElementById("searchInput");
+  const unitFilter = document.getElementById("unitFilter");
+  const roleFilter = document.getElementById("roleFilter");
+  const countText = document.getElementById("countText");
+
+  function normalizeText(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function getField(item, ...names) {
+    for (const name of names) {
+      if (item[name] !== undefined && item[name] !== null) return item[name];
+    }
+    return "";
+  }
+
+  function render(data) {
+    directory.innerHTML = "";
+
+    if (!data.length) {
+      directory.innerHTML = '<div class="empty">Không tìm thấy thông tin phù hợp.</div>';
+      countText.textContent = "0 cán bộ";
+      return;
+    }
+
+    countText.textContent = `${data.length} cán bộ`;
+
+    data.forEach(item => {
+      const name = getField(item, "HỌ VÀ TÊN", "HO VA TEN", "Họ và tên");
+      const role = getField(item, "CHỨC VỤ", "CHUC VU", "Chức vụ");
+      const unit = getField(item, "ĐƠN VỊ", "DON VI", "Đơn vị");
+      const phone = getField(item, "ĐIỆN THOẠI", "DIEN THOAI", "Điện thoại");
+      const email = getField(item, "EMAIL", "Email");
+      const address = getField(item, "ĐỊA CHỈ", "DIA CHI", "Địa chỉ");
+      const photo = getField(item, "ẢNH", "ANH", "Ảnh");
+
+      // Cột ẢNH trong Google Sheet chỉ cần nhập tên file, ví dụ: IMG_1805.JPG
+      // Website sẽ tự tìm ảnh trong thư mục /images của GitHub Pages.
+      function resolvePhotoUrl(value) {
+        const v = String(value || "").trim();
+        if (!v) return "";
+
+        // Nếu đã là URL đầy đủ thì giữ nguyên.
+        if (/^(https?:|data:|blob:)/i.test(v)) return v;
+
+        // Nếu Sheet đã nhập images/tenfile.jpg thì không thêm lần nữa.
+        if (/^\/?images\//i.test(v)) return v.replace(/^\//, "");
+
+        // Trường hợp phổ biến: Sheet chỉ nhập IMG_1805.JPG
+        return `images/${v.replace(/^\/+/, "")}`;
+      }
+
+      const phoneClean = String(phone || "").replace(/[^\d+]/g, "");
+      const photoUrl = resolvePhotoUrl(photo);
+      const img = photoUrl
+        ? `<img class="avatar" src="${escapeHTML(photoUrl)}" alt="${escapeHTML(name)}" title="${escapeHTML(photoUrl)}" onerror="this.removeAttribute('src');this.alt='Ảnh lỗi';this.style.objectFit='contain';this.style.padding='8px';">`
+        : `<div class="avatar" style="display:flex;align-items:center;justify-content:center;color:#9ca3af;font-weight:700;">MTTQ</div>`;
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-top">
+          ${img}
+          <div class="person">
+            <h3>${escapeHTML(name)}</h3>
+            <div class="role">${escapeHTML(role)}</div>
+            <p class="unit">${escapeHTML(unit)}</p>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="info">
+            <div class="label">Điện thoại</div>
+            <div class="value">${escapeHTML(phone)}</div>
+
+            <div class="label">Email</div>
+            <div class="value">${escapeHTML(email)}</div>
+
+            <div class="label">Địa chỉ</div>
+            <div class="value">${escapeHTML(address)}</div>
+          </div>
+
+          <div class="actions">
+            ${phoneClean ? `<a class="btn btn-call" href="tel:${phoneClean}">Gọi điện</a>` : ""}
+            ${email ? `<a class="btn" href="mailto:${escapeHTML(email)}">Gửi email</a>` : ""}
+          </div>
+        </div>
+      `;
+      directory.appendChild(card);
+    });
+  }
+
+  function applyFilters() {
+    const keyword = normalizeText(searchInput.value);
+    const unit = normalizeText(unitFilter.value);
+    const role = normalizeText(roleFilter.value);
+
+    const filtered = allData.filter(item => {
+      const name = normalizeText(getField(item, "HỌ VÀ TÊN", "HO VA TEN", "Họ và tên"));
+      const itemRole = normalizeText(getField(item, "CHỨC VỤ", "CHUC VU", "Chức vụ"));
+      const itemUnit = normalizeText(getField(item, "ĐƠN VỊ", "DON VI", "Đơn vị"));
+      const phone = normalizeText(getField(item, "ĐIỆN THOẠI", "DIEN THOAI", "Điện thoại"));
+      const email = normalizeText(getField(item, "EMAIL", "Email"));
+
+      const keywordMatch =
+        !keyword ||
+        name.includes(keyword) ||
+        itemRole.includes(keyword) ||
+        itemUnit.includes(keyword) ||
+        phone.includes(keyword) ||
+        email.includes(keyword);
+
+      const unitMatch = !unit || itemUnit === unit;
+      const roleMatch = !role || itemRole === role;
+
+      return keywordMatch && unitMatch && roleMatch;
+    });
+
+    render(filtered);
+  }
+
+  function fillFilters() {
+    const units = [...new Set(allData.map(i => getField(i, "ĐƠN VỊ", "DON VI", "Đơn vị")).filter(Boolean))]
+      .sort((a,b) => String(a).localeCompare(String(b), "vi"));
+
+    const roles = [...new Set(allData.map(i => getField(i, "CHỨC VỤ", "CHUC VU", "Chức vụ")).filter(Boolean))]
+      .sort((a,b) => String(a).localeCompare(String(b), "vi"));
+
+    units.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v;
+      opt.textContent = v;
+      unitFilter.appendChild(opt);
+    });
+
+    roles.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v;
+      opt.textContent = v;
+      roleFilter.appendChild(opt);
+    });
+  }
+
+  async function loadData() {
+    if (!API_URL || API_URL.includes("DAN_URL_APPS_SCRIPT")) {
+      countText.textContent = "Chưa cấu hình URL Apps Script.";
+      directory.innerHTML = `
+        <div class="error">
+          Bạn hãy mở file <b>index.html</b>, tìm dòng <b>const API_URL</b> và dán URL Web App Apps Script.
+        </div>`;
+      return;
+    }
+
+    try {
+      const response = await fetch(API_URL, { cache: "no-store" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+
+      const result = await response.json();
+      if (!result.success) throw new Error(result.message || "API trả về lỗi.");
+
+      allData = Array.isArray(result.data) ? result.data : [];
+      fillFilters();
+      applyFilters();
+    } catch (error) {
+      console.error(error);
+      countText.textContent = "Không tải được dữ liệu.";
+      directory.innerHTML = `
+        <div class="error">
+          Không thể kết nối Google Apps Script.<br>
+          Hãy kiểm tra URL triển khai Web App và quyền truy cập.
+        </div>`;
+    }
+  }
+
+  searchInput.addEventListener("input", applyFilters);
+  unitFilter.addEventListener("change", applyFilters);
+  roleFilter.addEventListener("change", applyFilters);
+
+  loadData();
+</script>
+
+</body>
+</html>
