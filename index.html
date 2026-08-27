@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Danh bạ lãnh đạo MTTQ cơ sở" />
   <title>Danh bạ lãnh đạo MTTQ cơ sở</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{
       --primary:#c8102e;
@@ -22,7 +25,7 @@
     *{box-sizing:border-box}
     body{
       margin:0;
-      font-family:Arial,Helvetica,sans-serif;
+      font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;
       background:var(--bg);
       color:var(--text);
     }
@@ -105,12 +108,14 @@
       color:var(--primary);
       text-shadow:0 1px 0 rgba(255,255,255,.55);
       font-weight:800;
+      letter-spacing:-0.3px;
     }
     .title p{
       margin:0;
       color:#9f0d25;
-      font-size:15px;
+      font-size:14px;
       font-weight:600;
+      letter-spacing:-0.1px;
     }
     .container{max-width:1200px;margin:auto;padding:22px 16px 40px}
     .toolbar{
@@ -131,7 +136,8 @@
       border:1px solid #d1d5db;
       border-radius:10px;
       padding:12px 13px;
-      font-size:15px;
+      font-size:14px;
+      font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;
       outline:none;
       background:#fff;
     }
@@ -139,7 +145,7 @@
     .status{
       margin:16px 2px 8px;
       color:var(--muted);
-      font-size:14px;
+      font-size:13.5px;
       display:flex;
       justify-content:space-between;
       gap:10px;
@@ -178,8 +184,10 @@
     }
     .person h3{
       margin:0 0 7px;
-      font-size:19px;
+      font-size:18px;
       color:var(--primary-dark);
+      font-weight:800;
+      letter-spacing:-0.2px;
       text-transform:uppercase;
     }
     .role{
@@ -196,15 +204,17 @@
       margin:0;
       color:#374151;
       font-size:14px;
-      line-height:1.45;
+      line-height:1.55;
+      font-weight:500;
     }
     .card-body{padding:14px 18px 18px}
     .info{
       display:grid;
       grid-template-columns:92px 1fr;
       gap:7px 10px;
-      font-size:14px;
+      font-size:13.5px;
       margin-bottom:14px;
+      line-height:1.5;
     }
     .label{color:var(--muted)}
     .value{overflow-wrap:anywhere}
@@ -216,7 +226,7 @@
       text-decoration:none;
       border-radius:9px;
       padding:9px 12px;
-      font-size:14px;
+      font-size:13px;
       font-weight:700;
       border:1px solid var(--border);
       color:#374151;
